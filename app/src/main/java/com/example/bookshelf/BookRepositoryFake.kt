@@ -12,7 +12,7 @@ class BookRepositoryFake : BookRepository {
     var shouldThrowError = false
 
     var catalog = listOf(
-        Book("1", "", "", ""),
+        Book("1", "The Fellowship Of The Ring", "J.R.R. Tolkien", ""),
         Book("2", "", "", ""),
         Book("3", "", "", "")
     )

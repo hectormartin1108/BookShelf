@@ -54,7 +54,7 @@ class BookShelfViewModel(
                 _searchUiState.value = SearchUiState.Success(results)
             } catch (e: Exception) {
                 _searchUiState.value = SearchUiState.Error(
-                    e.localizedMessage ?: ""
+                    e.localizedMessage ?: "Network Error"
                 )
             }
         }

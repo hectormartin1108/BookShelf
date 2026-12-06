@@ -116,7 +116,7 @@ fun BookSearchScreen(
         when (uiState) {
             is SearchUiState.Idle -> {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text("Book Title")
+                    Text("List Of Books")
                 }
             }
             is SearchUiState.Loading -> {
