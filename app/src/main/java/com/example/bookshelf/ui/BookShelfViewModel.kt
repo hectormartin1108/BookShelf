@@ -30,7 +30,7 @@ class BookShelfViewModel(
     val searchQuery: StateFlow<String> = _searchQuery.asStateFlow()
 
     private val _searchUiState = MutableStateFlow<SearchUiState>(SearchUiState.Idle)
-    val searchUiState = MutableStateFlow<SearchUiState>(SearchUiState.Idle)
+    val searchUiState: StateFlow<SearchUiState> = _searchUiState.asStateFlow()
 
     val savedBooks: StateFlow<List<Book>> = repository.savedBooksStream
         .stateIn(
