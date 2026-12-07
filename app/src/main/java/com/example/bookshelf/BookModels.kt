@@ -3,21 +3,15 @@ package com.example.bookshelf
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class GoogleBooksResponse(
-    val items: List<BookVolumeDto>? = emptyList()
+data class OpenLibraryResponse(
+    val docs: List<OpenLibraryDoc> = emptyList()
 )
-
 @Serializable
-data class BookVolumeDto(
-    val id: String,
-    val volumeInfo: VolumeInfoDto
-)
-
-@Serializable
-data class VolumeInfoDto(
+data class OpenLibraryDoc(
+    val key: String = "",
     val title: String = "Unknown Title",
-    val authors: List<String>? = null,
-    val imageLinks: ImageLinksDto? = null
+    val author_name: List<String>? = null,
+    val cover_i: Int? = null
 )
 
 @Serializable

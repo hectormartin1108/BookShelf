@@ -15,14 +15,15 @@ class BookRepositoryDefault(
 
     override suspend fun searchBooks(query: String): List<Book> = withContext(Dispatchers.IO) {
         val response = apiService.searchBooks(query)
-        response.items.orEmpty().map { dto ->
-            val rawUrl = dto.volumeInfo.imageLinks?.thumbnail ?: ""
-            val secureUrl = rawUrl.replace("http://", "https://")
+        response.docs.take(20).map { doc ->
+            val secureUrl = doc.cover_i?.let {
+                "https://covers.openlibrary.org/b/id/$it-M.jpg"
+            } ?: ""
 
             Book(
-                id = dto.id,
-                title = dto.volumeInfo.title,
-                author = dto.volumeInfo.authors?.joinToString(", ") ?: "Unknown Author",
+                id = doc.key.removePrefix("/works/"),
+                title = doc.title,
+                author = doc.author_name?.joinToString(separator = ", ") ?: "Unknown Author",
                 thumbnailUrl = secureUrl
             )
         }
